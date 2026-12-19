@@ -11,7 +11,7 @@ public:
 
         int highest = prefix[0];
 
-        for(int i = 1; i <= n; i++) {
+        for(int i = 1; i <=n; i++) {
             highest = max(highest, prefix[i]);
         }
 

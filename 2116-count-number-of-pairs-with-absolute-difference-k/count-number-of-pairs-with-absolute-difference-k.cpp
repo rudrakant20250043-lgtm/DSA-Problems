@@ -3,19 +3,13 @@ public:
     int countKDifference(vector<int>& nums, int k) {
         int n=nums.size();
         int count=0;
-        for(int i=0;i<n;i++){
-            for(int j=i+1;j<n;j++){
-                int ans=nums[i]-nums[j];
-                if((ans>0&& ans==k)|| (ans<0 &&(-ans)==k)){
-                    count++;
-                }
-            }  
-            
-        }  
-        if(count>0){
-            return count;
+        unordered_map<int,int>mp;
+        for(int i=0;i<n;i++){ 
+            count+=mp[nums[i]+k];
+            count+=mp[nums[i]-k];
+            mp[nums[i]]++;
+
         } 
-        return 0;
-        
+        return count;
     }
 };
